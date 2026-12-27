@@ -1,0 +1,19 @@
+---
+- name: Demonstrate the user creation
+  hosts: sri
+  become: true
+  gather_facts: false
+  tasks:
+    - name: create a user
+      ansible.builtin.user:
+        name: tharun123
+        state: present
+        shell: /bin/bash
+        comment: " create the user"
+        home: /home/tharun123
+        password: "{{ gogo | password_hash('sha512') }}"
+        group: sri
+    - name: display
+      ansible.builtin.debug:
+        msg: " user creation is successfully"
+...
